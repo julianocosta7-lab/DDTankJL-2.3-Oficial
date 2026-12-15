@@ -27,3 +27,13 @@ Ainda não existe servidor, banco de dados, autenticação segura ou multiplayer
 - `index.html` — telas e componentes.
 - `style.css` — visual clássico inspirado em jogos de arena.
 - `app.js` — navegação, cadastro e login demonstrativos.
+
+
+## Protótipo de batalha 1 contra 1
+
+Também foi adicionada uma tela demonstrativa de batalha:
+- `index.html` — interface da arena.
+- `css/style.css` — estilos responsivos da batalha.
+- `js/game.js` — turnos, vida, vento, disparo e arma especial.
+
+Abra `index.html` para testar a batalha localmente. Esta tela é um protótipo separado e ainda não está conectada a um servidor multiplayer.

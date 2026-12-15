@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b4d">
+  <title>DDTankJL 2.3</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🎯 DDTank<span>JL 2.3</span></div>
+    <div class="status" id="status">Protótipo local • 1 contra 1</div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div><p class="eyebrow">ARENA DE TREINAMENTO</p><h1>Campo de batalha</h1><p class="sub">Uma primeira versão jogável para testar a interface do DDTankJL.</p></div>
+      <button class="secondary" id="resetBtn">Reiniciar partida</button>
+    </section>
+    <section class="players">
+      <article class="player-card active" id="card1"><div class="avatar">🧑‍🚀</div><div class="player-info"><strong>Jogador 1</strong><span>Azul • Sua vez</span></div><div class="hp"><div id="hp1bar"></div></div><b id="hp1">1000 / 1000</b></article>
+      <article class="player-card" id="card2"><div class="avatar red">👾</div><div class="player-info"><strong>Jogador 2</strong><span>Vermelho</span></div><div class="hp"><div id="hp2bar"></div></div><b id="hp2">1000 / 1000</b></article>
+    </section>
+    <section class="arena">
+      <div class="sky-label">ARENA JL • MODO 1V1</div><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+      <div class="fighter fighter-one">🧑‍🚀<small>J1</small></div><div class="fighter fighter-two">👾<small>J2</small></div><div class="arena-ground"></div>
+      <div class="wind">🌬️ Vento: <span id="wind">0</span></div>
+    </section>
+    <section class="controls">
+      <h2>Controles de batalha</h2>
+      <div class="control-grid">
+        <label>Ângulo <output id="angleOut">45°</output><input id="angle" type="range" min="10" max="80" value="45"></label>
+        <label>Força <output id="powerOut">60</output><input id="power" type="range" min="10" max="100" value="60"></label>
+      </div>
+      <div class="actions"><button id="fireBtn">🚀 Atirar</button><button class="secondary" id="specialBtn">⚡ Arma especial</button></div>
+      <p class="hint" id="message" aria-live="polite">Ajuste o ângulo e a força. Jogador 1 começa.</p>
+    </section>
+    <footer>DDTankJL 2.3 • Protótipo demonstrativo. Esta versão ainda não possui servidor multiplayer.</footer>
+  </main>
+  <script src="js/game.js"></script>
+</body>
+</html>

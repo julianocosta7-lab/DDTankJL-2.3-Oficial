@@ -1,0 +1,29 @@
+name: Aplicar DDTankJL Classic
+on:
+  push:
+    paths:
+      - ".github/workflows/aplicar-classic.yml"
+permissions:
+  contents: write
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+      - name: Extrair pacote e substituir arquivos do site
+        run: |
+          unzip -o DDTankJL-2.3-classic-modernizado.zip -d /tmp/ddtankjl
+          cp /tmp/ddtankjl/ddtankjl/index.html ./index.html
+          mkdir -p css js
+          cp /tmp/ddtankjl/ddtankjl/css/style.css ./css/style.css
+          cp /tmp/ddtankjl/ddtankjl/js/game.js ./js/game.js
+      - name: Salvar alterações no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html css/style.css js/game.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Aplica interface DDTankJL 2.3 Classic Modernizado"
+            git push
+          fi

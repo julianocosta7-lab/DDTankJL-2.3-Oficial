@@ -54,7 +54,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;fl
  */
 let sessionToken = null;
 const $ = id => document.getElementById(id);
-const API_BASE = document.querySelector('meta[name="ddtank-api-url"]')?.content.trim().replace(/\\/$/, '') || '';
+const API_BASE = document.querySelector('meta[name="ddtank-api-url"]')?.content.trim().replace(/\/$/, '') || '';
 $('loginForm').addEventListener('submit', async event => {
   event.preventDefault();
   $('loginError').textContent = '';

@@ -3,39 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172b4d">
-  <title>DDTankJL 2.3</title>
+  <meta name="theme-color" content="#16375b">
+  <meta name="description" content="DDTankJL 2.3 - arena clássica de batalha em desenvolvimento.">
+  <title>DDTankJL 2.3 — Ilha Verde</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">🎯 DDTank<span>JL 2.3</span></div>
-    <div class="status" id="status">Protótipo local • 1 contra 1</div>
+    <a class="brand" href="#" aria-label="DDTankJL início"><span class="brand-mark">✦</span> DDTank<span class="brand-gold">JL 2.3</span></a>
+    <div class="top-meta"><span class="online-dot"></span> ARENA DE TREINAMENTO <span class="version">BETA</span></div>
   </header>
   <main class="container">
-    <section class="hero">
-      <div><p class="eyebrow">ARENA DE TREINAMENTO</p><h1>Campo de batalha</h1><p class="sub">Uma primeira versão jogável para testar a interface do DDTankJL.</p></div>
-      <button class="secondary" id="resetBtn">Reiniciar partida</button>
+    <section class="page-heading">
+      <div><p class="eyebrow">MUNDO JL · ILHA VERDE</p><h1>Campo de batalha</h1><p class="sub">Duelo clássico • 1 contra 1</p></div>
+      <button class="button button-ghost" id="resetBtn">↻ Reiniciar</button>
     </section>
-    <section class="players">
-      <article class="player-card active" id="card1"><div class="avatar">🧑‍🚀</div><div class="player-info"><strong>Jogador 1</strong><span>Azul • Sua vez</span></div><div class="hp"><div id="hp1bar"></div></div><b id="hp1">1000 / 1000</b></article>
-      <article class="player-card" id="card2"><div class="avatar red">👾</div><div class="player-info"><strong>Jogador 2</strong><span>Vermelho</span></div><div class="hp"><div id="hp2bar"></div></div><b id="hp2">1000 / 1000</b></article>
+
+    <section class="players" aria-label="Status dos jogadores">
+      <article class="player-card active" id="card1">
+        <div class="avatar avatar-blue"><span>♟</span></div>
+        <div class="player-details"><div class="player-name">Jogador 1 <span class="turn-tag">SUA VEZ</span></div><div class="player-level">Nível 01 · Aprendiz</div><div class="hp-track"><div id="hp1bar" class="hp-fill"></div></div><strong id="hp1">1000 / 1000 HP</strong></div>
+      </article>
+      <article class="player-card" id="card2">
+        <div class="avatar avatar-red"><span>♟</span></div>
+        <div class="player-details"><div class="player-name">Jogador 2</div><div class="player-level">Nível 01 · Aprendiz</div><div class="hp-track"><div id="hp2bar" class="hp-fill"></div></div><strong id="hp2">1000 / 1000 HP</strong></div>
+      </article>
     </section>
-    <section class="arena">
-      <div class="sky-label">ARENA JL • MODO 1V1</div><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
-      <div class="fighter fighter-one">🧑‍🚀<small>J1</small></div><div class="fighter fighter-two">👾<small>J2</small></div><div class="arena-ground"></div>
-      <div class="wind">🌬️ Vento: <span id="wind">0</span></div>
-    </section>
-    <section class="controls">
-      <h2>Controles de batalha</h2>
-      <div class="control-grid">
-        <label>Ângulo <output id="angleOut">45°</output><input id="angle" type="range" min="10" max="80" value="45"></label>
-        <label>Força <output id="powerOut">60</output><input id="power" type="range" min="10" max="100" value="60"></label>
+
+    <section class="arena-wrap">
+      <div class="arena-title"><span>⚔</span> ILHA VERDE <small>PARTIDA AMISTOSA</small></div>
+      <div class="arena" id="arena">
+        <div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="sun"></div>
+        <div class="island island-back"></div><div class="island island-front"></div>
+        <div class="palm palm-left">🌴</div><div class="palm palm-right">🌴</div>
+        <div class="platform"></div>
+        <div class="fighter fighter-one" id="fighter1"><div class="fighter-shadow"></div><div class="fighter-body blue-body"><i></i><b></b></div><label>J1</label></div>
+        <div class="fighter fighter-two" id="fighter2"><div class="fighter-shadow"></div><div class="fighter-body red-body"><i></i><b></b></div><label>J2</label></div>
+        <canvas id="shotCanvas" aria-hidden="true"></canvas>
+        <div class="wind-pill">☁ VENTO <b id="wind">0</b></div>
+        <div class="arena-caption">Prepare seu disparo!</div>
       </div>
-      <div class="actions"><button id="fireBtn">🚀 Atirar</button><button class="secondary" id="specialBtn">⚡ Arma especial</button></div>
-      <p class="hint" id="message" aria-live="polite">Ajuste o ângulo e a força. Jogador 1 começa.</p>
     </section>
-    <footer>DDTankJL 2.3 • Protótipo demonstrativo. Esta versão ainda não possui servidor multiplayer.</footer>
+
+    <section class="battle-panel">
+      <div class="panel-heading"><div><p class="eyebrow">SUA ESTRATÉGIA</p><h2>Controles de batalha</h2></div><span class="turn-indicator" id="turnLabel">VEZ DO JOGADOR 1</span></div>
+      <div class="sliders">
+        <label class="slider-control"><span>ÂNGULO <output id="angleOut">45°</output></span><input id="angle" type="range" min="10" max="80" value="45"></label>
+        <label class="slider-control"><span>FORÇA <output id="powerOut">60</output></span><input id="power" type="range" min="10" max="100" value="60"></label>
+      </div>
+      <div class="action-row"><button class="button button-fire" id="fireBtn">➤ DISPARAR</button><button class="button button-special" id="specialBtn">✦ ARMA ESPECIAL</button></div>
+      <p class="message" id="message" aria-live="polite">Jogador 1 começa. Ajuste o ângulo e a força para atacar!</p>
+    </section>
+    <footer><span>DDTankJL 2.3</span> · Projeto independente em desenvolvimento · Protótipo local, sem multiplayer online.</footer>
   </main>
   <script src="js/game.js"></script>
 </body>

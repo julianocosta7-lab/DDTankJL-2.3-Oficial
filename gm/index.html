@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#17263d">
+<meta name="ddtank-api-url" content="">
 <title>DDTankJL 2.3 | Painel GM</title>
 <style>
 :root{color-scheme:dark;--bg:#101a2a;--panel:#1b2b43;--panel2:#263d5c;--gold:#f2c45b;--text:#f4f7fb;--muted:#a9bad0;--line:#38516f;--danger:#ef8d92}
@@ -53,12 +54,14 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;fl
  */
 let sessionToken = null;
 const $ = id => document.getElementById(id);
+const API_BASE = document.querySelector('meta[name="ddtank-api-url"]')?.content.trim().replace(/\\/$/, '') || '';
 $('loginForm').addEventListener('submit', async event => {
   event.preventDefault();
   $('loginError').textContent = '';
   $('loginButton').disabled = true;
   try {
-    const response = await fetch('/api/gm/login', {
+    if (!API_BASE) throw new Error('Backend ainda não configurado. Primeiro publique a API e informe o endereço dela no campo ddtank-api-url deste arquivo.');
+    const response = await fetch(`${API_BASE}/api/gm/login`, {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
       body: JSON.stringify({username:$('username').value.trim(),password:$('password').value})

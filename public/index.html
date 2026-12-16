@@ -6,5 +6,21 @@
 <main><section class="welcome"><div><p class="eyebrow">BEM-VINDO DE VOLTA</p><h1>A batalha começa aqui!</h1><p>Entre no campo de treinamento e teste sua mira.</p></div><div class="coins">✦ <b>1.000</b><small> MOEDAS</small></div></section>
 <section class="game-layout"><div class="arena-card"><div class="arena-head"><b>CAMPO DE BATALHA</b><span>● SALA DE TREINO</span></div><canvas id="game" width="900" height="470" aria-label="Campo de batalha do jogo"></canvas><div class="arena-foot"><span id="turn">Sua vez — Jogador 1</span><span id="wind">Vento: 0</span></div></div>
 <aside class="side"><div class="panel"><h2>CONTROLES</h2><label>ÂNGULO <b id="angleVal">45°</b></label><input id="angle" type="range" min="5" max="85" value="45"><div class="range-ends"><span>5°</span><span>85°</span></div><label>FORÇA <b id="powerVal">60</b></label><input id="power" type="range" min="10" max="100" value="60"><div class="range-ends"><span>Fraca</span><span>Forte</span></div><button class="fire" id="fire">✦ DISPARAR</button><button class="secondary" id="reset">Reiniciar partida</button></div><div class="panel status"><h2>STATUS</h2><div class="stat"><span>Jogador 1</span><b id="hp1">♥ ♥ ♥ ♥ ♥</b></div><div class="stat"><span>Jogador 2</span><b id="hp2">♥ ♥ ♥ ♥ ♥</b></div><div class="stat"><span>Rodada</span><b id="round">1</b></div></div></aside></section>
+<section class="panel" style="margin-top:18px" aria-label="Multiplayer">
+<h2>MULTIPLAYER — TESTE DE SALAS</h2>
+<p id="networkStatus" role="status">Desconectado do servidor multiplayer.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+<input id="playerName" maxlength="18" value="Jogador" aria-label="Seu nome" placeholder="Seu nome">
+<input id="roomName" maxlength="24" value="sala-geral" aria-label="Nome da sala" placeholder="Nome da sala">
+<button id="joinRoom" type="button">Entrar na sala</button>
+</div>
+<p>Jogadores na sala: <span id="roomPlayers">0</span></p>
+<ul id="playerList" aria-live="polite"></ul>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<input id="chatText" maxlength="240" placeholder="Escreva uma mensagem..." aria-label="Mensagem do chat">
+<button id="sendChat" type="button">Enviar</button>
+</div>
+<div id="chatLog" aria-live="polite" style="max-height:160px;overflow:auto;margin-top:10px"></div>
+</section>
 <section class="bottom"><div class="feature"><span>⚔</span><div><b>Combate por turnos</b><small>Acerte o adversário ajustando ângulo e força.</small></div></div><div class="feature"><span>🌬</span><div><b>Vento dinâmico</b><small>Considere o vento antes de disparar.</small></div></div><div class="feature"><span>🏆</span><div><b>Modo treinamento</b><small>Pratique sua pontaria sem pressão.</small></div></div></section>
-<footer>DDTankJL 2.3 Classic · Projeto independente de demonstração. Recursos e artes originais do DDTank não estão incluídos.</footer></main></div><dialog id="help"><h2>Como jogar</h2><p>Ajuste o ângulo e a força e toque em <b>Disparar</b>. Cada jogador joga uma vez. O vento altera a trajetória. Acerte o outro personagem para reduzir a energia dele.</p><button id="closeHelp">Entendi</button></dialog><script src="/game.js"></script></body></html>
+<footer>DDTankJL 2.3 Classic · Projeto independente de demonstração. Recursos e artes originais do DDTank não estão incluídos.</footer></main></div><dialog id="help"><h2>Como jogar</h2><p>Ajuste o ângulo e a força e toque em <b>Disparar</b>. Cada jogador joga uma vez. O vento altera a trajetória. Acerte o outro personagem para reduzir a energia dele.</p><button id="closeHelp">Entendi</button></dialog><script src="/game.js"></script><script src="/multiplayer.js"></script></body></html>

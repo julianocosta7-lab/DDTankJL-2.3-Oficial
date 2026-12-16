@@ -17,6 +17,7 @@ O repositório inclui `render.yaml`. Configure um serviço Web conectado a este 
 - Backend HTTP com endpoint de saúde e listagem de salas.
 - Base multiplayer via WebSocket no caminho `/ws`.
 - Entrada em salas com nome de jogador, lista de participantes e chat básico.
+- Salas de partida para até dois jogadores, com turno, energia, dano de teste e reinício sincronizados pelo servidor.
 - Heartbeat para detectar conexões interrompidas.
 - Interface adaptável a celular.
 
@@ -32,4 +33,4 @@ Para conversar na sala:
 O servidor envia eventos `connected`, `joined`, `players`, `chat` e `error`.
 
 ## Próximas etapas
-A base de salas e presença não sincroniza tiros nem estado de partidas ainda. Ainda faltam cliente conectado ao WebSocket, sincronização de turnos e disparos, contas persistentes, banco de dados, inventário, loja, mapas/instâncias independentes, progressão e painel GM. Esta versão não reproduz o conteúdo original do DDTank.
+O combate online ainda usa um resultado provisório de 1 ponto de dano por disparo válido; a trajetória física do projétil ainda não é calculada e reproduzida pelo servidor. Ainda faltam cliente conectado ao WebSocket, sincronização de turnos e disparos, contas persistentes, banco de dados, inventário, loja, mapas/instâncias independentes, progressão e painel GM. Esta versão não reproduz o conteúdo original do DDTank.

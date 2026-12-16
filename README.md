@@ -13,10 +13,23 @@ O repositório inclui `render.yaml`. Configure um serviço Web conectado a este 
 
 ## O que funciona nesta etapa
 - Página inicial servida na rota raiz e endpoint de saúde.
-- Campo de batalha 2D desenhado em Canvas.
-- Dois personagens locais, turnos, ângulo, força, vento e projétil com gravidade.
-- Dano, energia e reinício da partida.
+- Campo de batalha 2D desenhado em Canvas, com partida local para teste.
+- Backend HTTP com endpoint de saúde e listagem de salas.
+- Base multiplayer via WebSocket no caminho `/ws`.
+- Entrada em salas com nome de jogador, lista de participantes e chat básico.
+- Heartbeat para detectar conexões interrompidas.
 - Interface adaptável a celular.
 
-## Ainda não implementado
-Este é um primeiro protótipo jogável local, não um servidor completo de DDTank: contas persistentes, banco de dados, salas online/PvP entre pessoas, inventário, loja real, mapas/instâncias originais, progressão, guildas e painel GM conectado ao servidor ainda precisam ser construídos. Não afirmamos que esta versão reproduz o conteúdo original.
+## Protocolo WebSocket inicial
+Conecte em `ws(s)://SEU-DOMINIO/ws`. Envie:
+```json
+{"type":"join","name":"Jogador","room":"sala-geral"}
+```
+Para conversar na sala:
+```json
+{"type":"chat","text":"Olá!"}
+```
+O servidor envia eventos `connected`, `joined`, `players`, `chat` e `error`.
+
+## Próximas etapas
+A base de salas e presença não sincroniza tiros nem estado de partidas ainda. Ainda faltam cliente conectado ao WebSocket, sincronização de turnos e disparos, contas persistentes, banco de dados, inventário, loja, mapas/instâncias independentes, progressão e painel GM. Esta versão não reproduz o conteúdo original do DDTank.

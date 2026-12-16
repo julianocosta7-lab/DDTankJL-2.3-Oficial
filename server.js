@@ -58,6 +58,7 @@ app.get("*", (_req, res) => {
   res.status(404).type("text").send("Página não encontrada. Volte para a página inicial.");
 });
 
+// Error middleware must be last so it can catch errors from API and static routes.
 app.use((error, _req, res, _next) => {
   if (error.code === "DATABASE_NOT_CONFIGURED" || error.code === "AUTH_NOT_CONFIGURED") {
     return res.status(503).json({ error: "Servidor ainda não configurado. Verifique as variáveis do Render." });

@@ -9,9 +9,18 @@ const wss = new WebSocketServer({ noServer: true, maxPayload: 16 * 1024 });
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.join(__dirname, "public");
 const rooms = new Map();
+const games = new Map();
 
 app.disable("x-powered-by");
 app.use(express.json({ limit: "32kb" }));
+
+function gameState(room) {
+  return games.get(room) || { hp: [5, 5], turn: 0, round: 1, started: false, lastShot: null };
+}
+
+function publishGame(room) {
+  broadcast(room, { type: "game_state", game: gameState(room), players: roomPlayers(room) });
+}
 
 function roomPlayers(room) {
   return [...(rooms.get(room) || [])]
@@ -33,8 +42,15 @@ function leaveRoom(client) {
   const members = rooms.get(room);
   if (members) {
     members.delete(client);
-    if (members.size === 0) rooms.delete(room);
-    else broadcast(room, { type: "players", players: roomPlayers(room) });
+    if (members.size === 0) {
+      rooms.delete(room);
+      games.delete(room);
+    } else {
+      broadcast(room, { type: "players", players: roomPlayers(room) });
+      const game = gameState(room);
+      game.started = false;
+      publishGame(room);
+    }
   }
   client.room = null;
 }
@@ -101,9 +117,63 @@ wss.on("connection", (client) => {
       client.playerName = name;
       client.room = room;
       if (!rooms.has(room)) rooms.set(room, new Set());
+      if (rooms.get(room).size >= 2) {
+        send(client, { type: "error", message: "Esta sala já está cheia (máximo de 2 jogadores)." });
+        client.room = null;
+        return;
+      }
       rooms.get(room).add(client);
-      send(client, { type: "joined", id: client.id, room, players: roomPlayers(room) });
-      broadcast(room, { type: "players", players: roomPlayers(room) });
+      if (!games.has(room)) games.set(room, { hp: [5, 5], turn: 0, round: 1, started: false, lastShot: null });
+      const players = roomPlayers(room);
+      const game = gameState(room);
+      game.started = players.length === 2;
+      send(client, { type: "joined", id: client.id, room, players, game });
+      broadcast(room, { type: "players", players });
+      publishGame(room);
+      return;
+    }
+
+    if (message.type === "shoot" && client.room) {
+      const players = roomPlayers(client.room);
+      const game = gameState(client.room);
+      const playerIndex = players.findIndex((player) => player.id === client.id);
+      if (!game.started || players.length !== 2) {
+        send(client, { type: "error", message: "A partida começa quando dois jogadores entrarem na sala." });
+        return;
+      }
+      if (playerIndex !== game.turn) {
+        send(client, { type: "error", message: "Ainda não é sua vez de jogar." });
+        return;
+      }
+      const angle = Number(message.angle);
+      const power = Number(message.power);
+      if (!Number.isFinite(angle) || angle < 5 || angle > 85 || !Number.isFinite(power) || power < 10 || power > 100) {
+        send(client, { type: "error", message: "Ângulo ou força inválidos." });
+        return;
+      }
+      const target = 1 - playerIndex;
+      // Resultado provisório: cada disparo válido causa 1 ponto de dano.
+      game.hp[target] = Math.max(0, game.hp[target] - 1);
+      game.lastShot = { player: client.playerName, angle, power, damage: 1, target: players[target].name };
+      if (game.hp[target] === 0) {
+        game.started = false;
+      } else {
+        game.turn = target;
+        if (game.turn === 0) game.round += 1;
+      }
+      broadcast(client.room, { type: "shot", shot: game.lastShot });
+      publishGame(client.room);
+      return;
+    }
+
+    if (message.type === "reset_game" && client.room) {
+      const players = roomPlayers(client.room);
+      if (players.length !== 2 || players[0].id !== client.id) {
+        send(client, { type: "error", message: "Somente o jogador 1 pode reiniciar a partida." });
+        return;
+      }
+      games.set(client.room, { hp: [5, 5], turn: 0, round: 1, started: true, lastShot: null });
+      publishGame(client.room);
       return;
     }
 

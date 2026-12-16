@@ -1,6 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const http = require("http");
+const path = require("path");
 const helmet = require("helmet");
 const cors = require("cors");
 const rateLimit = require("express-rate-limit");
@@ -22,6 +23,7 @@ const pool = new Pool({
   ssl: process.env.DATABASE_SSL === "false" ? false : { rejectUnauthorized: false }
 });
 const app = express();
+app.use(express.static(path.join(__dirname, "public")));
 const server = http.createServer(app);
 const allowedOrigins = (process.env.CLIENT_ORIGIN || "").split(",").map(v => v.trim()).filter(Boolean);
 const corsOptions = {
@@ -32,7 +34,7 @@ const corsOptions = {
 };
 const io = new Server(server, { cors: corsOptions });
 
-app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" }, contentSecurityPolicy: { directives: { "script-src": ["'self'", "'unsafe-inline'"], "style-src": ["'self'", "'unsafe-inline'"] } } }));
 app.use(cors(corsOptions));
 app.use(express.json({ limit: "20kb" }));
 app.use("/api/auth", rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: "draft-7", legacyHeaders: false }));

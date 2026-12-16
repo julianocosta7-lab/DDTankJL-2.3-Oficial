@@ -1,5 +1,6 @@
 require("dotenv").config();
 const express = require("express");
+const path = require("path");
 const helmet = require("helmet");
 const cors = require("cors");
 const bcrypt = require("bcryptjs");
@@ -11,6 +12,14 @@ const app = express();
 app.set("trust proxy", 1);
 app.use(helmet());
 app.use(express.json({ limit: "20kb" }));
+
+// Interface clássica: o Render executa este servidor dentro da pasta /server.
+// Os arquivos públicos ficam um nível acima, na raiz do repositório.
+app.use("/css", express.static(path.join(__dirname, "..", "css")));
+app.use("/js", express.static(path.join(__dirname, "..", "js")));
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "..", "index.html"));
+});
 
 const allowedOrigins = (process.env.CORS_ORIGINS || "")
   .split(",").map(v => v.trim()).filter(Boolean);

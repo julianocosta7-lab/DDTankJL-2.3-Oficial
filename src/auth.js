@@ -7,12 +7,8 @@ const router = express.Router();
 const USERNAME_RE = /^[A-Za-z0-9_]{3,20}$/;
 const PASSWORD_MIN = 8;
 
-function tokenSecret() {
-  return process.env.JWT_SECRET;
-}
-
 function createToken(user) {
-  const secret = tokenSecret();
+  const secret = process.env.JWT_SECRET;
   if (!secret || secret.length < 32) {
     const error = new Error("JWT_SECRET precisa ter pelo menos 32 caracteres");
     error.code = "AUTH_NOT_CONFIGURED";
@@ -37,11 +33,11 @@ function publicUser(user) {
 
 function requireAuth(req, res, next) {
   const header = req.get("authorization") || "";
-  const match = header.match(/^Bearer\s+(.+)$/i);
+  const match = header.match(/^Bearer\\s+(.+)$/i);
   if (!match) return res.status(401).json({ error: "Faça login para continuar." });
 
   try {
-    const secret = tokenSecret();
+    const secret = process.env.JWT_SECRET;
     if (!secret || secret.length < 32) throw new Error("JWT_SECRET não configurada");
     const payload = jwt.verify(match[1], secret, {
       issuer: "ddtankjl",
@@ -55,29 +51,37 @@ function requireAuth(req, res, next) {
 }
 
 router.post("/register", async (req, res, next) => {
+  let client;
   try {
     const username = typeof req.body.username === "string" ? req.body.username.trim() : "";
     const password = typeof req.body.password === "string" ? req.body.password : "";
     if (!USERNAME_RE.test(username)) {
       return res.status(400).json({ error: "O usuário deve ter de 3 a 20 caracteres: letras, números ou _." });
     }
-    if (password.length < PASSWORD_MIN || password.length > 72) {
-      return res.status(400).json({ error: "A senha deve ter entre 8 e 72 caracteres." });
+    if (password.length < PASSWORD_MIN || Buffer.byteLength(password, "utf8") > 72) {
+      return res.status(400).json({ error: "A senha deve ter pelo menos 8 caracteres e no máximo 72 bytes." });
     }
 
     const normalized = username.toLowerCase();
     const passwordHash = await bcrypt.hash(password, 12);
-    const db = getPool();
-    const result = await db.query(
+    client = await getPool().connect();
+    await client.query("BEGIN");
+    const result = await client.query(
       "INSERT INTO users (username, username_normalized, password_hash) VALUES ($1, $2, $3) RETURNING id, username, role, level, coins",
       [username, normalized, passwordHash]
     );
-    await db.query("INSERT INTO player_stats (user_id) VALUES ($1)", [result.rows[0].id]);
     const user = result.rows[0];
+    await client.query("INSERT INTO player_stats (user_id) VALUES ($1)", [user.id]);
+    await client.query("COMMIT");
     return res.status(201).json({ token: createToken(user), user: publicUser(user) });
   } catch (error) {
+    if (client) {
+      try { await client.query("ROLLBACK"); } catch (_rollbackError) {}
+    }
     if (error.code === "23505") return res.status(409).json({ error: "Esse nome de jogador já está em uso." });
     return next(error);
+  } finally {
+    if (client) client.release();
   }
 });
 
@@ -87,8 +91,7 @@ router.post("/login", async (req, res, next) => {
     const password = typeof req.body.password === "string" ? req.body.password : "";
     if (!username || !password) return res.status(400).json({ error: "Informe usuário e senha." });
 
-    const db = getPool();
-    const result = await db.query(
+    const result = await getPool().query(
       "SELECT id, username, password_hash, role, level, coins FROM users WHERE username_normalized = $1",
       [username]
     );

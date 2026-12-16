@@ -1,8 +1,8 @@
 {
-  "name": "ddtankjl-23-server",
-  "version": "1.0.0",
+  "name": "ddtankjl-classic",
+  "version": "2.3.0",
   "private": true,
-  "description": "Backend multiplayer do DDTankJL 2.3",
+  "description": "DDTankJL 2.3 Classic - prototipo independente de jogo de artilharia por turnos",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
@@ -11,14 +11,6 @@
     "node": ">=20"
   },
   "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.7",
-    "express": "^4.21.2",
-    "express-rate-limit": "^7.5.0",
-    "helmet": "^8.0.0",
-    "jsonwebtoken": "^9.0.2",
-    "pg": "^8.13.1",
-    "socket.io": "^4.8.1"
+    "express": "^4.21.2"
   }
 }
